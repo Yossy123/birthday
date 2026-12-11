@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#181123">
+    <title>Selamat Ulang Tahun, Sintya!</title>
+    <meta name="description" content="Kartu ucapan ulang tahun interaktif dengan kue lilin, musik, kupon gosok rahasia, dan tombol candaan.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <!-- Candlelit Evening Plum Backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-candlelight"></div>
+    </div>
+
+    <!-- Lightweight Edge Balloons -->
+    <button type="button" class="balloon b1" aria-label="Letuskan balon">
+        <svg class="balloon-string" viewBox="0 0 14 28" aria-hidden="true">
+            <path d="M7 0 C11 9, 3 18, 8 27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <button type="button" class="balloon b2" aria-label="Letuskan balon">
+        <svg class="balloon-string" viewBox="0 0 14 28" aria-hidden="true">
+            <path d="M7 0 C3 9, 11 18, 6 27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <button type="button" class="balloon b3" aria-label="Letuskan balon">
+        <svg class="balloon-string" viewBox="0 0 14 28" aria-hidden="true">
+            <path d="M7 0 C11 9, 3 18, 8 27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+    <button type="button" class="balloon b4" aria-label="Letuskan balon">
+        <svg class="balloon-string" viewBox="0 0 14 28" aria-hidden="true">
+            <path d="M7 0 C3 9, 11 18, 6 27" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <!-- Stage 1: Gatekeeper / Gift Invitation -->
+    <section class="intro-wrapper" id="intro-screen">
+        <div class="intro-card">
+            <button type="button" class="gift-trigger" id="gift-box" aria-label="Buka kado kejutan">
+                <svg class="gift-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="giftBoxBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FF6B8B"/>
+                            <stop offset="100%" stop-color="#E04F72"/>
+                        </linearGradient>
+                        <linearGradient id="giftRibbonGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#FFD68A"/>
+                            <stop offset="55%" stop-color="#FFB84D"/>
+                            <stop offset="100%" stop-color="#E89A2C"/>
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="60" cy="107" rx="34" ry="6" fill="#0B0612" opacity="0.48"/>
+                    <rect x="26" y="54" width="68" height="50" rx="9" fill="url(#giftBoxBody)"/>
+                    <rect x="26" y="54" width="68" height="7" fill="#C93F61" opacity="0.55"/>
+                    <rect x="54" y="54" width="12" height="50" fill="url(#giftRibbonGold)"/>
+                    <rect x="54" y="54" width="12" height="6" fill="#D98A1E" opacity="0.4"/>
+                    <g class="gift-lid">
+                        <rect x="21" y="40" width="78" height="16" rx="6" fill="#FF7C99"/>
+                        <rect x="21" y="40" width="78" height="4" rx="2" fill="#FFA1B6" opacity="0.45"/>
+                        <rect x="54" y="40" width="12" height="16" fill="url(#giftRibbonGold)"/>
+                        <path d="M60 40 C51 24, 33 23, 36 35 C38 41, 51 41, 60 40 Z" fill="#FFB84D" stroke="#FFD68A" stroke-width="1.5"/>
+                        <path d="M60 40 C69 24, 87 23, 84 35 C82 41, 69 41, 60 40 Z" fill="#FFB84D" stroke="#FFD68A" stroke-width="1.5"/>
+                        <circle cx="60" cy="39" r="5.5" fill="#FFD68A"/>
+                    </g>
+                    <path d="M18 26 L20 31 L25 33 L20 35 L18 40 L16 35 L11 33 L16 31 Z" fill="#FFE6B3" opacity="0.85"/>
+                    <path d="M99 22 L100.5 26 L104.5 27.5 L100.5 29 L99 33 L97.5 29 L93.5 27.5 L97.5 26 Z" fill="#FFE6B3" opacity="0.75"/>
+                </svg>
+            </button>
+            <p class="intro-kicker">Undangan kecil buat kamu</p>
+            <h1>Ada kejutan buat kamu</h1>
+            <p class="intro-subtitle" id="intro-subtitle">Siap buka ucapan ulang tahun hari ini?</p>
+            <div class="gate-actions">
+                <button type="button" class="btn btn-primary" id="btn-ready">Buka kejutan</button>
+                <button type="button" class="btn btn-ghost" id="btn-skip">Gak, skip aja</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stage 2: Celebration Stationery -->
+    <main class="dashboard" id="dashboard" hidden>
+        <div class="page-shell">
+
+            <!-- Open Hero Header -->
+            <header class="hero-header">
+                <p class="hero-kicker">Hari spesialmu</p>
+                <h1 class="hero-title">
+                    <span class="hero-greeting">Selamat ulang tahun,</span>
+                    <span class="hero-name">Sintya</span>
+                </h1>
+            </header>
+
+            <!-- Primary Row: Letter + Interactive Cake -->
+            <div class="feature-row">
+                <article class="letter-card">
+                    <span class="quote-mark" aria-hidden="true">“</span>
+                    <p class="typewriter-box" id="typewriter-text" aria-live="polite"></p>
+                    <div class="hero-footer">
+                        <button type="button" class="btn btn-primary" id="btn-celebrate">Rayakan lagi</button>
+                        <button type="button" class="btn btn-ghost" id="btn-retype">Ulangi pesan</button>
+                    </div>
+                </article>
+
+                <article class="cake-card" id="cake-stage" data-candles="lit">
+                    <div class="cake-halo" aria-hidden="true"></div>
+                    <button type="button" class="cake-interactive" id="cake-interactive" aria-label="Tiup atau nyalakan lilin kue ulang tahun">
+                        <svg class="cake-svg" viewBox="0 0 220 185" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#FFB84D" stop-opacity="0.65"/>
+                                    <stop offset="100%" stop-color="#FFB84D" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="flameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                                    <stop offset="0%" stop-color="#FF7A2F"/>
+                                    <stop offset="100%" stop-color="#FFB84D"/>
+                                </linearGradient>
+                                <clipPath id="candleClip1">
+                                    <rect x="78" y="43" width="8" height="29" rx="3.5"/>
+                                </clipPath>
+                                <clipPath id="candleClip2">
+                                    <rect x="106" y="43" width="8" height="29" rx="3.5"/>
+                                </clipPath>
+                                <clipPath id="candleClip3">
+                                    <rect x="134" y="43" width="8" height="29" rx="3.5"/>
+                                </clipPath>
+                            </defs>
+
+                            <!-- Soft shadow & ceramic cake plate -->
+                            <ellipse cx="110" cy="171" rx="84" ry="8" fill="#0D0814" opacity="0.55"/>
+                            <ellipse cx="110" cy="166" rx="76" ry="10" fill="#D9CBB8"/>
+                            <ellipse cx="110" cy="163" rx="76" ry="9.5" fill="#FBF3E8"/>
+                            <ellipse cx="110" cy="162.5" rx="60" ry="6.5" fill="none" stroke="#E8D9C5" stroke-width="1.2"/>
+
+                            <!-- Bottom cake tier -->
+                            <rect x="46" y="114" width="128" height="46" rx="10" fill="#F7D7B5"/>
+                            <path d="M46 147 H174 V150 C174 155.5 169.5 160 164 160 H56 C50.5 160 46 155.5 46 150 Z" fill="#E5B685"/>
+                            <rect x="46" y="135" width="128" height="7" fill="#FF6B8B"/>
+                            <path d="M46 122 C46 115.5 51 112 58 112 H162 C169 112 174 115.5 174 122 V127 C169 133 161 133 157 126 C153 121 146 121 142 128 C138 134 129 134 125 127 C121 121 114 121 110 128 C106 135 97 135 93 128 C89 121 82 121 78 127 C74 133 66 133 62 126 C58 121 51 122 46 127 Z" fill="#FFF6EA"/>
+
+                            <!-- Top cake tier -->
+                            <rect x="66" y="72" width="88" height="42" rx="9" fill="#F7D7B5"/>
+                            <path d="M66 105 H154 V107 C154 111 150.5 114 146 114 H74 C69.5 114 66 111 66 107 Z" fill="#E5B685"/>
+                            <rect x="66" y="92" width="88" height="6" fill="#FF6B8B"/>
+                            <path d="M66 80 C66 74.5 70.5 71 76 71 H144 C149.5 71 154 74.5 154 80 V85 C150 90 143 90 140 84 C136 79 130 79 127 85 C124 91 117 91 113 85 C110 79 104 79 100 85 C96 91 89 91 86 85 C82 79 75 79 72 84 C70 88 67 87 66 85 Z" fill="#FFF6EA"/>
+
+                            <!-- Berry accents & sprinkles -->
+                            <circle cx="56" cy="109" r="4.5" fill="#FF6B8B"/>
+                            <circle cx="54.6" cy="107.6" r="1.3" fill="#FFD1DC"/>
+                            <circle cx="164" cy="109" r="4.5" fill="#FF6B8B"/>
+                            <circle cx="162.6" cy="107.6" r="1.3" fill="#FFD1DC"/>
+
+                            <rect x="83" y="76" width="5" height="2" rx="1" fill="#FFB84D" transform="rotate(-18 85 77)"/>
+                            <rect x="97" y="75" width="5" height="2" rx="1" fill="#52D6A4" transform="rotate(22 99 76)"/>
+                            <rect x="121" y="76" width="5" height="2" rx="1" fill="#FF6B8B" transform="rotate(-14 123 77)"/>
+                            <rect x="135" y="75" width="5" height="2" rx="1" fill="#FFB84D" transform="rotate(16 137 76)"/>
+                            <rect x="62" y="117" width="6" height="2.2" rx="1" fill="#52D6A4" transform="rotate(14 65 118)"/>
+                            <rect x="112" y="118" width="6" height="2.2" rx="1" fill="#FFB84D" transform="rotate(-18 115 119)"/>
+                            <rect x="150" y="117" width="6" height="2.2" rx="1" fill="#FF6B8B" transform="rotate(20 153 118)"/>
+
+                            <!-- Three striped candles -->
+                            <g>
+                                <rect x="78" y="43" width="8" height="29" rx="3.5" fill="#FF6B8B"/>
+                                <g clip-path="url(#candleClip1)" stroke="#FFF6EA" stroke-width="2.4" opacity="0.72">
+                                    <line x1="75" y1="53" x2="89" y2="45"/>
+                                    <line x1="75" y1="63" x2="89" y2="55"/>
+                                    <line x1="75" y1="73" x2="89" y2="65"/>
+                                </g>
+                                <line x1="82" y1="43" x2="82" y2="38" stroke="#3B294E" stroke-width="1.8" stroke-linecap="round"/>
+
+                                <rect x="106" y="43" width="8" height="29" rx="3.5" fill="#FFB84D"/>
+                                <g clip-path="url(#candleClip2)" stroke="#FFF6EA" stroke-width="2.4" opacity="0.72">
+                                    <line x1="103" y1="53" x2="117" y2="45"/>
+                                    <line x1="103" y1="63" x2="117" y2="55"/>
+                                    <line x1="103" y1="73" x2="117" y2="65"/>
+                                </g>
+                                <line x1="110" y1="43" x2="110" y2="38" stroke="#3B294E" stroke-width="1.8" stroke-linecap="round"/>
+
+                                <rect x="134" y="43" width="8" height="29" rx="3.5" fill="#52D6A4"/>
+                                <g clip-path="url(#candleClip3)" stroke="#FFF6EA" stroke-width="2.4" opacity="0.72">
+                                    <line x1="131" y1="53" x2="145" y2="45"/>
+                                    <line x1="131" y1="63" x2="145" y2="55"/>
+                                    <line x1="131" y1="73" x2="145" y2="65"/>
+                                </g>
+                                <line x1="138" y1="43" x2="138" y2="38" stroke="#3B294E" stroke-width="1.8" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Three flames -->
+                            <g class="flame-group flame-1">
+                                <circle cx="82" cy="28" r="14" fill="url(#flameGlow)"/>
+                                <path d="M82 14 C87 22 88 30 85.5 35 C84 37.5 80 37.5 78.5 35 C76 30 77 22 82 14 Z" fill="url(#flameGrad)"/>
+                                <path d="M82 22 C84.5 26.5 85 31.5 83.5 34.5 C82.8 36 81.2 36 80.5 34.5 C79 31.5 79.5 26.5 82 22 Z" fill="#FFF7CC"/>
+                            </g>
+                            <g class="flame-group flame-2">
+                                <circle cx="110" cy="28" r="14" fill="url(#flameGlow)"/>
+                                <path d="M110 14 C115 22 116 30 113.5 35 C112 37.5 108 37.5 106.5 35 C104 30 105 22 110 14 Z" fill="url(#flameGrad)"/>
+                                <path d="M110 22 C112.5 26.5 113 31.5 111.5 34.5 C110.8 36 109.2 36 108.5 34.5 C107 31.5 107.5 26.5 110 22 Z" fill="#FFF7CC"/>
+                            </g>
+                            <g class="flame-group flame-3">
+                                <circle cx="138" cy="28" r="14" fill="url(#flameGlow)"/>
+                                <path d="M138 14 C143 22 144 30 141.5 35 C140 37.5 136 37.5 134.5 35 C132 30 133 22 138 14 Z" fill="url(#flameGrad)"/>
+                                <path d="M138 22 C140.5 26.5 141 31.5 139.5 34.5 C138.8 36 137.2 36 136.5 34.5 C135 31.5 135.5 26.5 138 22 Z" fill="#FFF7CC"/>
+                            </g>
+
+                            <!-- Smoke wisps revealed when blown out -->
+                            <path class="smoke-wisp smoke-1" d="M82 36 C78 29, 86 22, 81 12" fill="none" stroke="#D4C6DF" stroke-width="2" stroke-linecap="round"/>
+                            <path class="smoke-wisp smoke-2" d="M110 36 C114 29, 106 21, 111 11" fill="none" stroke="#D4C6DF" stroke-width="2" stroke-linecap="round"/>
+                            <path class="smoke-wisp smoke-3" d="M138 36 C134 29, 142 22, 137 12" fill="none" stroke="#D4C6DF" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <p class="cake-status" id="cake-status">Ketuk kue atau tiup ke mic buat matiin lilin.</p>
+                    <button type="button" class="btn btn-ghost btn-mic" id="btn-mic-blow" aria-pressed="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="2" width="6" height="12" rx="3"/>
+                            <path d="M5 10a7 7 0 0 0 14 0"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                        </svg>
+                        <span>Tiup lewat mic</span>
+                    </button>
+                </article>
+            </div>
+
+            <!-- Slim Music Bar -->
+            <section class="jukebox-bar" id="jukebox-bar" aria-label="Pemutar lagu ulang tahun">
+                <div class="jukebox-info">
+                    <div class="vinyl-disc" aria-hidden="true"></div>
+                    <div class="jukebox-meta">
+                        <p class="track-title">Happy Birthday</p>
+                        <p class="track-sub" id="jukebox-mode-label">Classic synth</p>
+                    </div>
+                </div>
+                <div class="mode-switch" role="group" aria-label="Mode musik">
+                    <button type="button" class="mode-btn is-active" id="btn-mode-classic" aria-pressed="true">Classic</button>
+                    <button type="button" class="mode-btn" id="btn-mode-8bit" aria-pressed="false">8-Bit</button>
+                </div>
+                <button type="button" class="btn btn-play" id="btn-play-music" aria-label="Putar lagu Happy Birthday" aria-pressed="false">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.5v13l10-6.5z"/>
+                    </svg>
+                    <span>Putar</span>
+                </button>
+            </section>
+
+            <!-- Closing Row: Scratch-Off Voucher & Traktiran Prompt -->
+            <div class="extras-row">
+                <section class="coupon-section">
+                    <div class="section-head">
+                        <h2>Kupon rahasia</h2>
+                        <button type="button" class="btn-subtle" id="btn-reset-scratch">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                                <path d="M3 3v5h5"/>
+                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                                <path d="M16 16h5v5"/>
+                            </svg>
+                            <span>Acak</span>
+                        </button>
+                    </div>
+                    <div class="scratch-ticket">
+                        <div class="scratch-surface">
+                            <p class="scratch-prize" id="scratch-prize"></p>
+                            <canvas id="scratch-canvas" tabindex="0" role="button" aria-label="Gosok atau tekan Enter untuk membuka kupon rahasia"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="joke-card">
+                    <h2>Traktirannya jadi kan?</h2>
+                    <p class="joke-status" id="joke-status">Pilih yang jujur, jangan kabur dulu.</p>
+                    <div class="joke-buttons">
+                        <button type="button" class="btn btn-traktir" id="btn-traktir">Jadi dong, gas!</button>
+                        <button type="button" class="btn btn-ghost" id="btn-doa">Doa aja cukup</button>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
